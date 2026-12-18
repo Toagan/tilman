@@ -90,6 +90,20 @@
   .card h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; margin: 0.6rem 0 0.5rem; }
   .card p { margin: 0; color: var(--body); font-size: 0.97rem; }
 
+  /* Lessons and steps */
+  .section-lead { color: var(--body); font-size: 1.08rem; max-width: 60ch; margin: 0; }
+  .lessons { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; counter-reset: lesson; border-bottom: 1px solid var(--rule); }
+  .lessons li { counter-increment: lesson; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0 1rem; padding: 1.7rem 0; border-top: 1px solid var(--rule); }
+  .lessons li::before { content: counter(lesson, decimal-leading-zero); font-family: var(--display); font-style: italic; font-size: 2.1rem; line-height: 1; color: var(--accent); }
+  .lessons h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem); line-height: 1.15; margin: 0 0 0.45rem; }
+  .lessons p { margin: 0; color: var(--body); max-width: 52ch; }
+  .steps { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); counter-reset: step; }
+  .steps li { counter-increment: step; background: var(--bg); padding: 1.3rem 1.3rem 1.5rem; }
+  .steps li::before { content: "Step " counter(step); display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .steps h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin: 0 0 0.4rem; }
+  .steps p { margin: 0; color: var(--body); font-size: 0.95rem; }
+  .steps-result { color: var(--muted); font-size: 0.95rem; margin: 1.1rem 0 2.6rem; max-width: 70ch; }
+
   /* Contact */
   .contact { padding: clamp(3.5rem, 7vw, 7rem) 0 2.5rem; border-top: 1px solid var(--rule); }
   .contact .big { font-family: var(--display); font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); line-height: 1; margin: 0 0 1.6rem; letter-spacing: -0.02em; }
@@ -110,11 +124,13 @@
     .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
   @media (min-width: 960px) {
     .hero { grid-template-columns: 1fr auto; }
     .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(3rem, 6vw, 7rem); }
     .story-intro { position: sticky; top: 3rem; align-self: start; }
+    .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 6vw, 6rem); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -150,6 +166,10 @@
       <p class="num-label">ARR at FinancialFilings since 2025, with a team grown to six.</p>
     </div>
     <div class="reveal">
+      <div class="num">$<span data-count="1.8" data-decimals="1">1.8</span>M</div>
+      <p class="num-label">Total contract value signed since 2025, as the only seller.</p>
+    </div>
+    <div class="reveal">
       <div class="num"><span data-count="140" data-decimals="0">140</span>%</div>
       <p class="num-label">Average quarterly target at AWS, above target every quarter.</p>
     </div>
@@ -157,10 +177,7 @@
       <div class="num">$<span data-count="4.6" data-decimals="1">4.6</span>M</div>
       <p class="num-label">AWS spend added a quarter on accounts above $100M revenue.</p>
     </div>
-    <div class="reveal">
-      <div class="num"><span data-count="1100" data-decimals="0">1100</span>+</div>
-      <p class="num-label">Sign-ups a month qualified into pilots and licences (October 2026).</p>
-    </div>
+
   </section>
 
   <section class="story" aria-labelledby="story">
@@ -212,8 +229,36 @@
     </div>
   </section>
 
+  <section class="build" aria-labelledby="lessons">
+    <h2 id="lessons" class="reveal">What selling without a brand taught me</h2>
+    <p class="section-lead reveal">Nobody had heard of us, the buyers were quants and data engineers, and there was no sales team behind me. Six things I now do on every deal.</p>
+    <ol class="lessons">
+      <li class="reveal"><div><h3>Run the trial on the buyer's own question</h3>
+        <p>A generic demo proves nothing to a technical team. I run the evaluation on the names and the research question they already care about, so the result is theirs.</p></div></li>
+      <li class="reveal"><div><h3>Discovery before price</h3>
+        <p>Why us, what failed before, who will use it and how far it rolls out. I price on scope and upside once I know those, never from a rate card.</p></div></li>
+      <li class="reveal"><div><h3>Find the person who does the work</h3>
+        <p>The hands-on analyst or data engineer replies and becomes the champion. I start with the user and build the case for the signer together with them.</p></div></li>
+      <li class="reveal"><div><h3>Cut the list before writing the email</h3>
+        <p>I analysed 2,300 of our own cold emails by job function. Nine functions had never sent a positive reply, so they came off every list.</p></div></li>
+      <li class="reveal"><div><h3>Do the legal and security work yourself</h3>
+        <p>Security reviews, due diligence questionnaires and contract terms set the timeline. Handling them directly with counsel took one licence from pricing call to signature in two weeks.</p></div></li>
+      <li class="reveal"><div><h3>Start small and stay close</h3>
+        <p>A paid pilot beats a long free trial. A EUR 3.5K proof of concept became EUR 85K because I stayed close to how the team used the product.</p></div></li>
+    </ol>
+  </section>
+
   <section class="build" aria-labelledby="build">
     <h2 id="build" class="reveal">What I build with AI</h2>
+    <p class="section-lead reveal">I do not hand outbound to a tool. I built the system that runs it, and it works like this.</p>
+    <ol class="steps reveal">
+      <li><h3>Universe</h3><p>Start from more than 100K accounts instead of a bought list.</p></li>
+      <li><h3>Score</h3><p>Agents research each account and score it for fit.</p></li>
+      <li><h3>Map</h3><p>Find the hands-on users and the economic buyer behind them.</p></li>
+      <li><h3>Check</h3><p>Every list is checked against the CRM, so nobody is contacted twice.</p></li>
+      <li><h3>Draft</h3><p>First outreach is drafted for human review. Nothing sends unread.</p></li>
+    </ol>
+    <p class="steps-result reveal">Result in October 2026: 1,100+ sign-ups and 300+ MCP installs in a month, qualified into pilots and licences.</p>
     <div class="cards">
       <article class="card reveal"><span class="k">FinancialFilings</span>
         <h3>Outbound and inbound qualification</h3>
